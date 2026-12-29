@@ -104,9 +104,15 @@ input,select{width:100%;padding:12px;border-radius:11px;border:1px solid var(--l
 const KEY='ziiwallet_v2';
 const DEFAULT_ACCOUNTS=['Tunai','BCA','BRI','BNI','Mandiri','Bank Jago','SeaBank','DANA','GoPay','OVO'];
 let data;
-try{const old=JSON.parse(localStorage.getItem(KEY)) || JSON.parse(localStorage.getItem('ziiwallet_v1')) || {};
- data={tx:Array.isArray(old.tx)?old.tx:[],name:String(old.name||''),accounts:Array.isArray(old.accounts)&&old.accounts.length?old.accounts:DEFAULT_ACCOUNTS};
- data.tx=data.tx.map(t=>({...t,account:t.account||'Tunai'}));
+try{
+ const old=JSON.parse(localStorage.getItem(KEY)) 
+|| 
+JSON.parse(localStorage.getItem('ziiwallet_v1')) 
+|| {};
+ data={tx:Array.isArray(old.tx)?old.tx:
+[],name:String(old.name||''),accounts:Array.isArray(old.accounts)&&old.accounts.length?old.accounts:DEFAULT_ACCOUNTS};
+
+data.tx=data.tx.map(t=>({...t,account:t.account||'Tunai'}));
 }catch(e){data={tx:[],name:'',accounts:DEFAULT_ACCOUNTS.slice()};}
 let type='in', reportType='daily';
 const $=id=>document.getElementById(id);
